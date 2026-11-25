@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 5 - JavaScript Events</title>
+</head>
+<body>
+
+    <h1>Session 5: Events - Make the Page Respond</h1>
+
+    <!-- Example 1: onclick Welcome Button -->
+    <section>
+        <h2>Example 1: Welcome Button</h2>
+        <button onclick="sayHello()">Click Me</button>
+    </section>
+
+    <hr>
+
+    <!-- Task 1: Welcome Button -->
+    <section>
+        <h2>Task 1: Welcome Button</h2>
+        <button onclick="welcomeUser()">Say Welcome</button>
+    </section>
+
+    <hr>
+
+    <!-- Example 2: Different Buttons and Functions -->
+    <section>
+        <h2>Example 2: Different Buttons</h2>
+        <button onclick="showMessage()">Show Message</button>
+        <button onclick="showDate()">Show Date</button>
+        <button onclick="showGoodbye()">Say Goodbye</button>
+    </section>
+
+    <hr>
+
+    <!-- Task 2: Name, Age, and City Buttons -->
+    <section>
+        <h2>Task 2: Personal Information Buttons</h2>
+        <button onclick="showName()">Show Name</button>
+        <button onclick="showAge()">Show Age</button>
+        <button onclick="showCity()">Show City</button>
+    </section>
+
+    <hr>
+
+    <!-- Example 3: Age Calculator -->
+    <section>
+        <h2>Example 3: Age Calculator</h2>
+        <label for="birthYear">Enter Your Birth Year:</label>
+        <input type="number" id="birthYear">
+        <button onclick="calculateAge()">Calculate Age</button>
+        <p id="ageResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Task 3: Years Until 60 -->
+    <section>
+        <h2>Task 3: Years Until 60</h2>
+        <label for="currentAge">Enter Your Age:</label>
+        <input type="number" id="currentAge">
+        <button onclick="calculateYearsUntil60()">Calculate</button>
+        <p id="yearsResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Example 4: Change Event with Select -->
+    <section>
+        <h2>Example 4: Favorite Programming Language</h2>
+        <select id="language" onchange="showLanguage()">
+            <option value="">Choose a language</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+        </select>
+        <p id="languageResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Task 4: Favorite Subject -->
+    <section>
+        <h2>Task 4: Favorite Subject</h2>
+        <select id="subject" onchange="showSubject()">
+            <option value="">Choose a subject</option>
+            <option value="Math">Math</option>
+            <option value="Science">Science</option>
+            <option value="English">English</option>
+            <option value="Programming">Programming</option>
+        </select>
+        <p id="subjectResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Example 5: Character Counter -->
+    <section>
+        <h2>Example 5: Character Counter</h2>
+        <input
+            type="text"
+            id="message"
+            placeholder="Write something..."
+            oninput="countCharacters()"
+        >
+        <p id="characterResult">Characters: 0</p>
+    </section>
+
+    <hr>
+
+    <!-- Task 5: Word Information -->
+    <section>
+        <h2>Task 5: Word Information</h2>
+        <input
+            type="text"
+            id="wordInput"
+            placeholder="Write something..."
+            oninput="showWordInformation()"
+        >
+        <p id="wordResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Example 6: Mouse Events -->
+    <section>
+        <h2>Example 6: Mouse Events</h2>
+        <div
+            id="exampleBox"
+            onmouseover="mouseEntered()"
+            onmouseout="mouseLeft()"
+            style="width:250px; height:100px; background-color:lightblue; padding:20px;"
+        >
+            Move your mouse here
+        </div>
+        <p id="mouseResult">Waiting for mouse...</p>
+    </section>
+
+    <hr>
+
+    <!-- Task 6: Interactive Box -->
+    <section>
+        <h2>Task 6: Interactive Box</h2>
+        <div
+            id="taskBox"
+            style="width:250px; height:100px; background-color:lightgreen; padding:20px;"
+        >
+            Move your mouse here
+        </div>
+        <p id="taskMouseResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Example 7: addEventListener Welcome Button -->
+    <section>
+        <h2>Example 7: addEventListener</h2>
+        <button id="welcomeButton">Click Me</button>
+    </section>
+
+    <hr>
+
+    <!-- Task 7: Convert onclick to addEventListener -->
+    <section>
+        <h2>Task 7: Convert to addEventListener</h2>
+        <button id="convertButton">Click Me</button>
+    </section>
+
+    <hr>
+
+    <!-- Example 8: Change Event with addEventListener -->
+    <section>
+        <h2>Example 8: Choose Your Country</h2>
+        <select id="country">
+            <option value="">Choose a country</option>
+            <option value="Egypt">Egypt</option>
+            <option value="Saudi Arabia">Saudi Arabia</option>
+            <option value="UAE">UAE</option>
+        </select>
+        <p id="countryResult"></p>
+    </section>
+
+    <hr>
+
+    <!-- Example 9: Input Event with addEventListener -->
+    <section>
+        <h2>Example 9: Character Counter with addEventListener</h2>
+        <input
+            type="text"
+            id="listenerMessage"
+            placeholder="Write something..."
+        >
+        <p id="listenerResult">Characters: 0</p>
+    </section>
+
+    <hr>
+
+    <!-- Task 8: Mouse Events with addEventListener -->
+    <section>
+        <h2>Task 8: Mouse Events with addEventListener</h2>
+        <div
+            id="listenerBox"
+            style="width:250px; height:100px; background-color:lightcoral; padding:20px;"
+        >
+            Move your mouse here
+        </div>
+        <p id="listenerMouseResult"></p>
+    </section>
+
+    <hr>
+
+    <script src="05_Events.js"></script>
+
+</body>
+</html>
