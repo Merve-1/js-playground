@@ -831,67 +831,7 @@ The correct order is:
 5. Process the result.
 6. Display the result.
 
-### **Task 7: Improve the Grade Checker**
 
-Modify the Grade Checker to use these rules:
-
-| Grade  | Result    |
-| ------ | --------- |
-| 90–100 | Excellent |
-| 80–89  | Very Good |
-| 70–79  | Good      |
-| 50–69  | Passed    |
-| 0–49   | Failed    |
-
-Requirements:
-
-1. Reject an empty input.
-2. Reject negative grades.
-3. Reject grades above 100.
-4. Display the correct result.
-5. Use a different CSS class for passed and failed results.
-
-**Instruction:** Write the complete JavaScript code and the required CSS classes.
-
-## **9. Final Review: How to Control an HTML Element**
-
-When you want JavaScript to control an element, ask yourself four questions:
-
-Step 1
-
-**Which element do I need?**
-
-Use `querySelector()`.
-
-```
-const resultElement = document.querySelector("#result");
-```
-
-Step 2
-
-**Where will I read the data from?**
-
-Use `.value` for inputs, or `.textContent` for element text.
-
-```
-const userInput = document.querySelector("#name").value;
-```
-
-Step 3
-
-**What should JavaScript do?**
-
-Use conditions, calculations, or other logic.
-
-```
-if (userInput === "") {
-    // Handle empty input
-}
-```
-
-Step 4
-
-**What should change on the page?**
 
 Use `textContent`, `.style`, `classList`, or `setAttribute()`.
 
