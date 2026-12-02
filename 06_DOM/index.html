@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 6 - DOM: Control Existing Elements</title>
+    <style>
+        /* Session 6: Page Styles */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #202433;
+            background: #f3f5f9;
+            transition: background-color .2s, color .2s;
+        }
+        .page-header, .lesson-section {
+            max-width: 950px;
+            margin: 0 auto 22px;
+        }
+        .page-header {
+            padding: 28px;
+            color: white;
+            background: #263b70;
+            border-radius: 14px;
+        }
+        .lesson-section {
+            padding: 22px;
+            background: white;
+            border: 1px solid #dce1eb;
+            border-radius: 12px;
+        }
+        h1, h2, h3 { line-height: 1.25; }
+        h2 { margin-top: 0; color: #263b70; }
+        .demo-area {
+            padding: 16px;
+            margin-top: 12px;
+            background: #f7f8fc;
+            border: 1px dashed #b9c3d8;
+            border-radius: 9px;
+        }
+        input {
+            max-width: 100%;
+            padding: 10px 12px;
+            margin: 5px 4px 5px 0;
+            border: 1px solid #aeb8ca;
+            border-radius: 7px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 10px 14px;
+            margin: 5px 4px 5px 0;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: #3156a3;
+            cursor: pointer;
+            font-size: .95rem;
+        }
+        button:hover { background: #203f82; }
+        .result { min-height: 28px; font-weight: bold; }
+        .counter-number { font-size: 2rem; margin: 8px 0; }
+        #colorBox {
+            padding: 28px;
+            margin: 10px 0;
+            border: 2px solid #596579;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .message {
+            padding: 18px;
+            border: 2px solid #9aa4b5;
+            border-radius: 8px;
+            background: white;
+        }
+        .highlight {
+            color: #8a2100;
+            background: #fff0a8;
+            border: 3px solid #e58a18;
+            font-size: 1.2rem;
+        }
+        .darkMode {
+            color: white;
+            background: #171b27;
+        }
+        .darkMode .lesson-section { color: #f5f5f5; background: #252b3a; border-color: #414b60; }
+        .darkMode h2 { color: #b9cbff; }
+        .darkMode .demo-area { background: #30384a; border-color: #65718a; }
+        .normalMessage {
+            padding: 15px;
+            color: #202433;
+            background: white;
+            border: 1px solid #b9c3d8;
+            border-radius: 8px;
+        }
+        .specialMessage {
+            padding: 20px;
+            color: white;
+            background: #173c82;
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+        .success { color: #146c2e; background: #e5ffe5; padding: 12px; border-radius: 7px; }
+        .warning { color: #875600; background: #fff2cc; padding: 12px; border-radius: 7px; }
+        .failure { color: #a21b1b; background: #ffe5e5; padding: 12px; border-radius: 7px; }
+        .profile-image {
+            display: block;
+            width: 180px;
+            height: 110px;
+            object-fit: cover;
+            margin: 10px 0;
+            border: 2px solid #aeb8ca;
+            border-radius: 8px;
+        }
+        .hint { color: #596579; font-size: .92rem; }
+        code { background: #edf0f6; padding: 2px 5px; border-radius: 4px; }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .lesson-section, .page-header { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>Session 6: DOM – Control Existing Elements</h1>
+        <p>Practice selecting HTML elements, reading values, changing text and styles, working with attributes, and validating input.</p>
+    </header>
+
+    <main>
+        <section class="lesson-section">
+            <h2>1. Select HTML Elements</h2>
+            <p>Open the browser console to see the selected elements. JavaScript uses <code>querySelector()</code> to select the first element matching a CSS selector.</p>
+            <div class="demo-area">
+                <h3 id="pageTitle">My Website</h3>
+                <p id="description">Learning JavaScript and the DOM.</p>
+                <button id="selectElementsButton">Log Selected Elements</button>
+                <p id="selectResult" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Change Text with textContent</h2>
+            <div class="demo-area">
+                <h3 id="welcomeTitle">Welcome</h3>
+                <button id="changeTitleButton">Change Title</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Counter: Increase, Decrease, and Reset</h2>
+            <p>The number is stored in a JavaScript variable. <code>textContent</code> displays the updated value.</p>
+            <div class="demo-area">
+                <div id="counterValue" class="counter-number" aria-live="polite">0</div>
+                <button id="increaseButton">Increase</button>
+                <button id="decreaseButton">Decrease</button>
+                <button id="resetButton">Reset</button>
+                <p id="counterMessage" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Read Input Values with .value</h2>
+            <div class="demo-area">
+                <label for="userName">Your name:</label>
+                <input type="text" id="userName" placeholder="Enter your name">
+                <button id="showNameButton">Show Name</button>
+                <p id="nameResult" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Input Validation</h2>
+            <p>Use <code>trim()</code> to treat an input containing only spaces as empty.</p>
+            <div class="demo-area">
+                <input type="text" id="studentName" placeholder="Student name">
+                <button id="checkNameButton">Submit</button>
+                <p id="validationResult" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Personal Information Task</h2>
+            <div class="demo-area">
+                <input type="text" id="personalName" placeholder="Enter your name">
+                <input type="text" id="personalCity" placeholder="Enter your city">
+                <button id="personalInfoButton">Submit</button>
+                <p id="personalInfoResult" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Change Appearance with .style</h2>
+            <div class="demo-area">
+                <h3 id="colorTitle">Change My Text Color</h3>
+                <button id="redButton">Red</button>
+                <button id="blueButton">Blue</button>
+                <button id="greenButton">Green</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Color Changer: Background Color</h2>
+            <div class="demo-area">
+                <div id="colorBox">Change My Background</div>
+                <button id="orangeButton">Orange</button>
+                <button id="purpleButton">Purple</button>
+                <button id="whiteButton">White</button>
+                <button id="colorResetButton">Reset</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Add a CSS Class with classList.add()</h2>
+            <div class="demo-area">
+                <div id="messageBox" class="message">Hello Students!</div>
+                <button id="highlightButton">Highlight</button>
+                <button id="removeHighlightButton">Remove Highlight</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Toggle a CSS Class</h2>
+            <div class="demo-area">
+                <p id="toggleMessage" class="normalMessage">This message can change!</p>
+                <button id="toggleButton">Toggle Style</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Dark Mode Challenge</h2>
+            <div class="demo-area">
+                <h3>My Learning Page</h3>
+                <p>Click the button to switch the page between light and dark modes.</p>
+                <button id="darkModeButton">Toggle Dark Mode</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Read and Change HTML Attributes</h2>
+            <p><code>getAttribute()</code> reads an attribute. <code>setAttribute()</code> changes an attribute.</p>
+            <div class="demo-area">
+                <img id="galleryImage"
+                     class="profile-image"
+                     src="https://placehold.co/360x220/e8edf7/263b70?text=Image+One"
+                     alt="First placeholder image">
+                <button id="readImageButton">Read Image Attributes</button>
+                <button id="changeImageButton">Change Image</button>
+                <p id="attributeResult" class="result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Show and Hide Password</h2>
+            <div class="demo-area">
+                <input type="password" id="passwordInput" placeholder="Enter your password">
+                <button id="passwordToggleButton">Show Password</button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. Grade Checker</h2>
+            <p>Enter a grade from 0 to 100. The page checks the input, calculates the result, and applies a CSS class.</p>
+            <div class="demo-area">
+                <label for="gradeInput">Student grade:</label>
+                <input type="number" id="gradeInput" placeholder="0 to 100" min="0" max="100">
+                <button id="checkGradeButton">Check Grade</button>
+                <h3 id="gradeResult" class="result" aria-live="polite"></h3>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. Quick Review</h2>
+            <ul>
+                <li><code>querySelector()</code>: select an element.</li>
+                <li><code>.value</code>: read an input value.</li>
+                <li><code>textContent</code>: read or change displayed text.</li>
+                <li><code>.style</code>: change individual CSS properties.</li>
+                <li><code>classList</code>: add, remove, or toggle CSS classes.</li>
+                <li><code>getAttribute()</code> and <code>setAttribute()</code>: read and change attributes.</li>
+            </ul>
+            <p class="hint">Remember the order for input validation: read the input, check if it is empty, convert it if needed, validate it, process it, and display the result.</p>
+        </section>
+    </main>
+
+    <!-- Load the JavaScript after the HTML elements have been created. -->
+    <script src="06_DOM.js"></script>
+</body>
+</html>
