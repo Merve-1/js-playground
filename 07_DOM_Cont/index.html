@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 7 - DOM Display Data</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .deleteBtn {
+            background: #dc2626;
+        }
+
+        .card {
+            background: #e0ecff;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        li {
+            margin: 10px;
+        }
+
+        #message {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Session 7: DOM - Display Data & Build Applications</h1>
+
+    <!-- 1. textContent vs innerHTML -->
+    <section>
+        <h2>1. textContent vs innerHTML</h2>
+
+        <input type="text" id="nameInput"
+               placeholder="Enter HTML or text">
+
+        <button id="showTextButton">Show Results</button>
+
+        <p>Using textContent:</p>
+        <p id="safeBox"></p>
+
+        <p>Using innerHTML:</p>
+        <p id="riskyBox"></p>
+    </section>
+
+
+    <!-- 2. Template Literals -->
+    <section>
+        <h2>2. Template Literals</h2>
+
+        <div id="templateResult"></div>
+    </section>
+
+
+    <!-- 3. Student Card -->
+    <section>
+        <h2>3. Student Cards</h2>
+
+        <div id="studentContainer"></div>
+    </section>
+
+
+    <!-- 4. To-Do List -->
+    <section>
+        <h2>4. To-Do List</h2>
+
+        <input type="text" id="todoInput"
+               placeholder="Enter a new task">
+
+        <button id="addButton">Add Task</button>
+
+        <p id="message"></p>
+
+        <ul id="todoList"></ul>
+    </section>
+
+
+    <!-- 5. Quiz -->
+    <section>
+        <h2>5. JavaScript Quiz</h2>
+
+        <h3 id="questionText"></h3>
+
+        <div id="optionsBox"></div>
+
+        <p id="quizMessage"></p>
+
+        <button id="nextButton">Next Question</button>
+
+        <button id="restartButton" hidden>Restart Quiz</button>
+    </section>
+
+
+    <script src="07_DOM.js"></script>
+
+</body>
+</html>
