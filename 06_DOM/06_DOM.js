@@ -1,6 +1,4 @@
 // Session 6: DOM - Control Existing Elements
-// Make sure this file is named script.js and is in the same folder as index.html.
-
 
 // ==========================================
 // Example 1: Select HTML Elements with querySelector()
@@ -316,7 +314,6 @@ const gradeInput = document.querySelector("#gradeInput");
 const checkGradeButton = document.querySelector("#checkGradeButton");
 const gradeResultElement = document.querySelector("#gradeResult");
 
-// Function to display the grade result
 function showGradeMessage(message, cssClass) {
     gradeResultElement.textContent = message;
     gradeResultElement.className = cssClass;
@@ -324,46 +321,19 @@ function showGradeMessage(message, cssClass) {
 
 checkGradeButton.addEventListener("click", function () {
 
-    // Step 1: Read the original input as text
     const enteredGrade = gradeInput.value.trim();
 
-    // Step 2: Check if the input is empty
-    if (enteredGrade === "") {
-        showGradeMessage("Please enter your grade.", "failure");
-        return;
-    }
 
-    // Step 3: Convert the input to a number
     const studentGrade = Number(enteredGrade);
 
-    // Step 4: Validate the grade
-    if (
-        !Number.isFinite(studentGrade) ||
-        studentGrade < 0 ||
-        studentGrade > 100
-    ) {
-        showGradeMessage(
-            "Grade must be a number between 0 and 100.",
-            "failure"
-        );
 
-        return;
-    }
-
-    // Step 5: Check the grade and display the result
     if (studentGrade >= 90) {
-        showGradeMessage("Excellent! Grade: A", "success");
-
-    } else if (studentGrade >= 80) {
-        showGradeMessage("Very Good! Grade: B", "success");
-
-    } else if (studentGrade >= 70) {
-        showGradeMessage("Good! Grade: C", "warning");
+        showGradeMessage("Excellent!, "success");
 
     } else if (studentGrade >= 50) {
-        showGradeMessage("Passed! Grade: D", "warning");
+        showGradeMessage("Passed!, "warning");
 
     } else {
-        showGradeMessage("Failed! Grade: F", "failure");
+        showGradeMessage("Failed!, "failure");
     }
 });
