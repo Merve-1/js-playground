@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Learning Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .container h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            margin: 5px 3px 5px 0;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #studentCard,
+        #carCard,
+        #settingsResult {
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .result-card h3 {
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .result-card p {
+            margin: 5px 0;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #a7f3d0;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 50px;
+        }
+
+        .danger {
+            border: 1px solid #fecaca;
+        }
+
+        .danger h2 {
+            color: #dc2626;
+        }
+
+        .danger button {
+            background: #dc2626;
+        }
+
+        .danger button:hover {
+            background: #b91c1c;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Local Storage</h1>
+        <p>Save Your Data with JavaScript</p>
+    </header>
+
+    <main>
+
+        <!-- 1. Welcome Back App -->
+        <section class="container">
+            <h2>1. Welcome Back App</h2>
+
+            <input type="text" id="username"
+                   placeholder="Enter your name">
+
+            <button onclick="saveName()">Save Name</button>
+
+            <h3 id="welcomeMessage">Welcome, Guest!</h3>
+
+            <button onclick="loadName()">Load Name</button>
+        </section>
+
+
+        <!-- 2. Saved Settings -->
+        <section class="container">
+            <h2>2. Saved Settings</h2>
+
+            <input type="text" id="settingsName"
+                   placeholder="Enter your name">
+
+            <input type="text" id="favoriteColor"
+                   placeholder="Enter favorite color">
+
+            <button onclick="saveSettings()">Save Settings</button>
+
+            <button onclick="loadSettings()">Load Settings</button>
+
+            <button onclick="deleteName()">Delete Name Only</button>
+
+            <div id="settingsResult"></div>
+        </section>
+
+
+        <!-- 3. Student ID Card -->
+        <section class="container">
+            <h2>3. Student ID Card</h2>
+
+            <input type="text" id="studentName"
+                   placeholder="Student Name">
+
+            <input type="number" id="studentAge"
+                   placeholder="Student Age">
+
+            <input type="text" id="studentCourse"
+                   placeholder="Student Course">
+
+            <button onclick="saveStudent()">Save Student</button>
+
+            <button onclick="loadStudent()">Load Student</button>
+
+            <div id="studentCard"></div>
+        </section>
+
+
+        <!-- 4. Student Profile Saver -->
+        <section class="container">
+            <h2>4. Student Profile Saver</h2>
+
+            <button onclick="showStudentObject()">
+                Show Object
+            </button>
+
+            <button onclick="showStudentJSON()">
+                Show JSON
+            </button>
+
+            <button onclick="restoreStudentObject()">
+                Restore Object
+            </button>
+
+            <pre id="objectResult"></pre>
+        </section>
+
+
+        <!-- 5. Car Information Saver -->
+        <section class="container">
+            <h2>5. Car Information Saver</h2>
+
+            <input type="text" id="carBrand"
+                   placeholder="Car Brand">
+
+            <input type="text" id="carModel"
+                   placeholder="Car Model">
+
+            <input type="number" id="carYear"
+                   placeholder="Car Year">
+
+            <button onclick="saveCar()">Save Car</button>
+
+            <button onclick="loadCar()">Load Car</button>
+
+            <button onclick="deleteCar()">Delete Car</button>
+
+            <div id="carCard"></div>
+        </section>
+
+
+        <!-- 6. Clear Storage -->
+        <section class="container danger">
+            <h2>6. Clear Local Storage</h2>
+
+            <p>Remove all saved data for this website.</p>
+
+            <button onclick="clearStorage()">
+                Clear All Storage
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>JavaScript Training | Local Storage Session</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
